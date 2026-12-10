@@ -1,16 +1,34 @@
-const postsArray = [
-  { id: "p-101", title: "Intro to SQL", author: "Alex" },
-  { id: "p-102", title: "Data Structures in JS", author: "Beth" },
-  { id: "p-103", title: "Understanding Reduce", author: "Chris" },
-  { id: "p-104", title: "CSS Grid Tricks", author: "Alex" },
+const users = [
+  { id: 101, name: "Alice" },
+  { id: 102, name: "Bob" },
+  { id: 103, name: "Charlie" },
+];
+const posts = [
+  { id: 1, userId: 102, title: "My first post" },
+  { id: 2, userId: 101, title: "React Hooks" },
+  { id: 3, userId: 101, title: "Data Structures" },
+  { id: 4, userId: 103, title: "CSS is fun" },
+  { id: 5, userId: 102, title: "Node.js streams" },
 ];
 
-const lookUpTable = postsArray.reduce((table,post)=>{
-    table[post.id] = post;
+
+const postById = posts.reduce((table,post)=>{
+    const {userId} = post
+    if(!table[userId]){
+        table[userId] = []
+    }
+
+    table[userId].push(post);
     return table
 },{})
-console.log(lookUpTable);
+console.log(postById)
 
-for(post in lookUpTable){
-    console.log(lookUpTable[post])
-}
+const userWithPost = users.map((user)=>{
+    return {
+     ...user,
+     postId: postById[user.id]   
+    }
+
+})
+
+console.log(JSON.stringify(userWithPost))

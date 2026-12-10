@@ -7,20 +7,33 @@ const sales = [
   { category: "Electronics", item: "Keyboard", price: 80, quantity: 1 },
 ];
 
-const salesByCategory = sales.reduce((product,sale)=>{
-    const {category,price,quantity} = sale;
-    if(!product[category]){
-        product[category] = {
-           totalRevenue : 0,
-           itemCount: 0
-
-        }
-
+const salesByCategory = sales.reduce((table,sale)=>{
+    const {category, price,quantity}= sale;
+    if(!table[category]){
+        table[category]={
+        totalRevenue: 0,
+        itemCount : 0,
     }
-    product[category].totalRevenue += price * quantity
-    product[category].itemCount += quantity
-
-    return product
+    }
+    table[category].totalRevenue += price * quantity;
+    table[category].itemCount += quantity 
+    return table
 },{})
-
 console.log(salesByCategory)
+// const salesByCategory = sales.reduce((product,sale)=>{
+//     const {category,price,quantity} = sale;
+//     if(!product[category]){
+//         product[category] = {
+//            totalRevenue : 0,
+//            itemCount: 0
+
+//         }
+
+//     }
+//     product[category].totalRevenue += price * quantity
+//     product[category].itemCount += quantity
+
+//     return product
+// },{})
+
+// console.log(salesByCategory)
